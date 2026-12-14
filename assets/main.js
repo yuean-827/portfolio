@@ -63,6 +63,12 @@
   };
 
   var MODE_NAME = { focus: '聚焦', compare: '对照', grid: '四宫格', free: '自由' };
+  var COVER_TONES = {
+    p01: { bg: '#F6EEFF', tone: '#8A63C4', fg: '#3A2452' },
+    p02: { bg: '#111310', tone: '#D9583C', fg: '#F4F2EA' },
+    p03: { bg: '#0B0B0D', tone: '#C8102E', fg: '#F2EFE8' },
+    p04: { bg: '#F6EFE2', tone: '#B3762A', fg: '#3D2F1E' }
+  };
   var FREE_PRESET = [
     { l: '3%', t: '5%', w: '54%', h: '58%' },
     { l: '43%', t: '13%', w: '53%', h: '62%' },
@@ -80,11 +86,24 @@
 
   var mode = 'focus', focus = 'p01', cmp = ['p02', 'p03'];
   var drawerFor = 'p01', drawerOpen = false, zTop = 10, freeInit = false;
+  var cover = document.getElementById('cover');
+  var initialHash = (location.hash || '').replace(/^#/, '');
+  var coverOn = !(MODE_NAME[initialHash] || WORKS.some(function (w) { return w.id === initialHash; }));
 
   var byId = function (id) { return WORKS.find(function (w) { return w.id === id; }); };
   var winEl = function (id) { return stage.querySelector('.win[data-id="' + id + '"]'); };
 
   /* ============ 生成界面 ============ */
+  document.getElementById('coverPanes').innerHTML = WORKS.map(function (w) {
+    var t = COVER_TONES[w.id];
+    return '<button type="button" class="pane" data-id="' + w.id + '" ' +
+      'style="--tone-bg:' + t.bg + ';--tone:' + t.tone + ';--tone-fg:' + t.fg + '">' +
+      '<span class="pane-bar"><i></i><span>' + w.no + '</span><em>' + w.kind + '</em></span>' +
+      '<span class="pane-view"><span class="pane-title">' + w.name + '</span><i class="pane-line"></i></span>' +
+      '<span class="pane-cap">「' + w.epi + '」</span>' +
+      '</button>';
+  }).join('');
+
   slots.innerHTML =
     '<div class="slots-label">WINDOWS / 窗位</div>' +
     '<div class="slots-intro">不按时间，按加注的方式编次。点一扇窗，把它推到台前。</div>' +
@@ -202,13 +221,30 @@
     } else {
       winEl(focus).classList.add('is-active');
     }
-    visibleIds().forEach(ensureLoad);
-    updateStatus(); updateMutual(); updateSlots(); syncHash();
+    if (!coverOn) visibleIds().forEach(ensureLoad);
+    updateStatus(); updateMutual(); updateSlots();
+    if (!coverOn) syncHash();
     if (drawerOpen) renderDrawer(drawerFor);
   }
   function syncHash() {
     var h = mode === 'focus' ? focus : mode;
     if (location.hash !== '#' + h) history.replaceState(null, '', '#' + h);
+  }
+  function enter(m, id) {
+    coverOn = false;
+    cover.classList.add('is-gone');
+    cover.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('no-cover');
+    if (m) mode = m;
+    if (id) focus = id;
+    applyMode();
+  }
+  function backCover() {
+    coverOn = true;
+    document.documentElement.classList.remove('no-cover');
+    cover.classList.remove('is-gone');
+    cover.setAttribute('aria-hidden', 'false');
+    toggleDrawer(false);
   }
   function fromHash() {
     var h = (location.hash || '').replace(/^#/, '');
@@ -247,6 +283,14 @@
   }
 
   /* ============ 事件 ============ */
+  document.getElementById('coverPanes').addEventListener('click', function (e) {
+    var p = e.target.closest('.pane');
+    if (p) enter('focus', p.dataset.id);
+  });
+  document.getElementById('coverEnter').addEventListener('click', function () { enter('focus', 'p01'); });
+  document.getElementById('coverGrid').addEventListener('click', function () { enter('grid'); });
+  document.getElementById('brand').addEventListener('click', backCover);
+
   document.querySelectorAll('.modes button').forEach(function (b) {
     b.addEventListener('click', function () { setMode(b.dataset.mode); });
   });
@@ -315,6 +359,14 @@
   document.addEventListener('keydown', function (e) {
     if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     var k = e.key.toLowerCase();
+    if (coverOn) {
+      if (k === 'enter' || k === ' ') { e.preventDefault(); enter('focus', 'p01'); }
+      else if (k >= '1' && k <= '4') { enter('focus', WORKS[Number(k) - 1].id); }
+      else if (k === 'g') enter('grid');
+      else if (k === 'd') enter('compare');
+      else if (k === 'f') enter('free');
+      return;
+    }
     if (k >= '1' && k <= '4') { setMode('focus'); setFocus(WORKS[Number(k) - 1].id); }
     else if (k === 'g') setMode('grid');
     else if (k === 'd') setMode('compare');
@@ -323,7 +375,15 @@
     else if (k === 'escape') { toggleDrawer(false); setMode('focus'); }
   });
 
-  window.addEventListener('hashchange', fromHash);
+  window.addEventListener('hashchange', function () {
+    if (coverOn) {
+      coverOn = false;
+      cover.classList.add('is-gone');
+      cover.setAttribute('aria-hidden', 'true');
+      document.documentElement.classList.remove('no-cover');
+    }
+    fromHash();
+  });
   fromHash();
   applyMode();
 })();

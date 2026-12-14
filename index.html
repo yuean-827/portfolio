@@ -10,14 +10,49 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<script>
+(function(){var h=(location.hash||'').replace(/^#/,'');var m={focus:1,compare:1,grid:1,free:1,p01:1,p02:1,p03:1,p04:1};if(m[h])document.documentElement.className+=' no-cover';})();
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23E9E3D5'/%3E%3Crect x='9' y='9' width='20' height='20' fill='none' stroke='%231A1917' stroke-width='2.6'/%3E%3Crect x='35' y='9' width='20' height='20' fill='none' stroke='%23B02A20' stroke-width='2.6'/%3E%3Crect x='9' y='35' width='20' height='20' fill='none' stroke='%231A1917' stroke-width='2.6'/%3E%3Crect x='35' y='35' width='20' height='20' fill='none' stroke='%231A1917' stroke-width='2.6'/%3E%3C/svg%3E">
 </head>
 <body>
 
+<div class="cover" id="cover" aria-label="作品集封面">
+  <div class="cover-grid" aria-hidden="true"></div>
+  <div class="cover-inner">
+    <div class="cover-head">
+      <span class="cover-kicker">PORTFOLIO / 校样 P.01</span>
+      <span class="cover-stamp">04 扇窗 · 04 种笔迹</span>
+    </div>
+
+    <div class="cover-main">
+      <div class="cover-left">
+        <h1 class="cover-title">并<span class="cv-gap"></span>置</h1>
+        <p class="cover-en">F O U R &nbsp; W I N D O W S</p>
+        <p class="cover-sub">四窗阅览台 · 把四件作品插进同一个台面</p>
+        <p class="cover-statement">四扇窗，四件作品。<br>正文写在中间，我的话写在边上。</p>
+        <p class="cover-para">不做容器，不做引导物：四个原页实时嵌进同一张台面，可聚焦、可并排、可对照、可拖动。页边保留注释体按语——题记、校者按、做法与出处。</p>
+        <div class="cover-actions">
+          <button type="button" class="cv-enter" id="coverEnter">进入阅览台 <span>↗</span></button>
+          <button type="button" class="cv-grid" id="coverGrid">四窗同开 <span>#grid</span></button>
+        </div>
+        <p class="cover-hint">点右侧任一窗格，可直接进入该作品 · 按 Enter 进入</p>
+      </div>
+      <div class="cover-panes" id="coverPanes" aria-label="四件作品预览"></div>
+    </div>
+
+    <div class="cover-foot">
+      <span>纸 · 墨 · 朱</span>
+      <span>正文写在中间，我的话写在边上</span>
+      <span>yuean-827.github.io/portfolio</span>
+    </div>
+  </div>
+</div>
+
 <div class="app">
 
   <header class="top">
-    <div class="brand">
+    <div class="brand" id="brand" title="回到封面">
       <span class="brand-cn">并置</span>
       <span class="brand-en">FOUR WINDOWS</span>
       <span class="brand-sub">四窗阅览台 · 校样 P.01</span>
