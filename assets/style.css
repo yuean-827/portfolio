@@ -82,19 +82,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .margin{position:absolute;left:calc(100% + 40px);top:78px;width:212px}
 .note{
   position:relative;padding:0 0 0 15px;margin-bottom:26px;
-  font-size:12px;line-height:1.95;color:var(--ink2);
+  font-size:12.5px;line-height:1.95;color:var(--ink2);
   border-left:1px solid var(--line);
-  opacity:.62;transition:opacity .35s,border-color .35s,transform .35s;
+  opacity:.86;transition:opacity .35s,border-color .35s,transform .35s;
 }
 .note::before{content:"";position:absolute;left:-1px;top:0;width:1px;height:0;background:var(--red);transition:height .4s}
 .note-note{font-family:var(--mono)}
 .note-no{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--red);margin-bottom:7px}
-.note p{font-size:12px}
-.note:hover,.note.is-lit{opacity:1;border-color:var(--red-soft);transform:translateX(3px)}
+.note p{font-size:12.5px}
+.note:hover,.note.is-lit{opacity:1;border-color:var(--red);transform:translateX(3px)}
 .note:hover::before,.note.is-lit::before{height:100%}
-.note-static{opacity:.72}
-.note-faint{opacity:.42}
-.note-faint:hover{opacity:.9}
+.note-static{opacity:.9}
+.note-faint{opacity:.66}
+.note-faint:hover{opacity:1}
 
 /* ---------- 封面 ---------- */
 .page-cover .sheet{min-height:calc(100vh - var(--spine-h) - 190px);display:flex;flex-direction:column}
