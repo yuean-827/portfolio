@@ -3,393 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>页边 · MARGINALIA | 一份仍在加注的清样</title>
-<meta name="description" content="四份清样，四种加注的方式。正文写在中间，我的话写在边上。">
-<meta name="theme-color" content="#F3EFE5">
-<meta property="og:title" content="页边 · MARGINALIA">
-<meta property="og:description" content="一份仍在加注的清样：四份作品，四种批注的笔迹。">
+<title>并置 · FOUR WINDOWS | 四窗阅览台</title>
+<meta name="description" content="四扇窗，四件作品原页实时嵌入：聚焦、对照、四宫格与自由拖拽，附页边按语。">
+<meta name="theme-color" content="#E9E3D5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F3EFE5'/%3E%3Cpath d='M20 8v48' stroke='%23B02A20' stroke-width='2'/%3E%3Cpath d='M28 20h24M28 30h20M28 40h24' stroke='%231C1B18' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='48' r='5' fill='none' stroke='%23B02A20' stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23E9E3D5'/%3E%3Crect x='9' y='9' width='20' height='20' fill='none' stroke='%231A1917' stroke-width='2.6'/%3E%3Crect x='35' y='9' width='20' height='20' fill='none' stroke='%23B02A20' stroke-width='2.6'/%3E%3Crect x='9' y='35' width='20' height='20' fill='none' stroke='%231A1917' stroke-width='2.6'/%3E%3Crect x='35' y='35' width='20' height='20' fill='none' stroke='%231A1917' stroke-width='2.6'/%3E%3C/svg%3E">
 </head>
 <body>
 
-<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="app">
 
-<header class="spine">
-  <a class="spine-brand" href="#cover" aria-label="回到封面">
-    <span class="spine-cn">页边</span>
-    <span class="spine-en">MARGINALIA</span>
-  </a>
-  <div class="spine-right">
-    <span class="spine-state">校样 · 未定稿</span>
-    <span class="spine-folio" id="folio">P. 00 / 07</span>
-    <a class="spine-index" href="#index">目录</a>
+  <header class="top">
+    <div class="brand">
+      <span class="brand-cn">并置</span>
+      <span class="brand-en">FOUR WINDOWS</span>
+      <span class="brand-sub">四窗阅览台 · 校样 P.01</span>
+    </div>
+    <div class="modes" role="group" aria-label="布局模式">
+      <button type="button" data-mode="focus" class="is-on">聚焦</button>
+      <button type="button" data-mode="compare">对照</button>
+      <button type="button" data-mode="grid">四宫格</button>
+      <button type="button" data-mode="free">自由</button>
+    </div>
+    <div class="top-right">
+      <span class="status" id="status">就绪 · 01 / 04</span>
+      <button type="button" class="note-toggle" id="noteToggle" aria-expanded="false">按语 <span>↗</span></button>
+    </div>
+  </header>
+
+  <div class="body">
+    <aside class="slots" id="slots" aria-label="四扇窗"></aside>
+
+    <main class="stage" id="stage" data-mode="focus" aria-label="作品视窗画布">
+      <div class="stage-gridlines" aria-hidden="true"></div>
+      <!-- 窗口由 main.js 依据 WORKS 生成 -->
+    </main>
+
+    <aside class="drawer" id="drawer" aria-label="页边按语" aria-hidden="true">
+      <div class="drawer-head">
+        <span class="drawer-kicker">MARGINALIA / 页边按语</span>
+        <button type="button" id="drawerClose" aria-label="收起按语">✕</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
   </div>
-</header>
 
-<main class="book" id="book">
+  <footer class="bottom">
+    <span class="hint">1–4 聚焦 · G 四宫格 · D 对照 · F 自由 · N 按语 · Esc 还原</span>
+    <span class="mutual" id="mutual">页边的话，可以互相作注。</span>
+    <span class="colophon">纸 · 墨 · 朱 / 04 扇窗</span>
+  </footer>
 
-  <!-- ============ 封面 ============ -->
-  <section class="page page-cover is-active" id="cover" data-idx="0" data-name="封面">
-    <div class="sheet">
-      <div class="sheet-rule"></div>
-      <div class="cover-top">
-        <span>PROOF No. 00</span>
-        <span>一份仍在加注的清样</span>
-      </div>
-      <div class="cover-body">
-        <div class="cover-title-wrap">
-          <h1 class="cover-title">页<span class="cover-title-gap"></span>边</h1>
-          <p class="cover-en">M A R G I N A L I A</p>
-          <p class="cover-sub">A PROOF STILL BEING ANNOTATED</p>
-        </div>
-        <div class="cover-statement">
-          <p class="lead">正文写在中间，<br>我的话写在边上。</p>
-          <p>四份清样，四种加注的方式。不另起一个新故事：把已经存在的文本摊开，在页边补一处出处、标一条因果，或者只是留个记号。</p>
-          <p>交互在这里不是装饰，是注释的另一种写法——凡是能替文本承担责任的，才留下。</p>
-        </div>
-      </div>
-      <div class="cover-foot">
-        <a class="enter" href="#index">展开清样 <span>↗</span></a>
-        <div class="cover-meta">
-          <span>04 份清样</span><span>04 种笔迹</span><span>纸 · 墨 · 朱</span>
-        </div>
-      </div>
-      <aside class="margin cover-margin" aria-label="页边批注">
-        <div class="note note-static">
-          <span class="note-no">校者按 00</span>
-          <p>页边（marginalia）：写在书页空白处的批注。它依附于正文，却不占用正文的位置。</p>
-        </div>
-        <div class="note note-static note-faint">
-          <span class="note-no">版本记</span>
-          <p>P.00 / 未定稿。校样随正文更新，不作另行通知。</p>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- ============ 目录 ============ -->
-  <section class="page" id="index" data-idx="1" data-name="目录">
-    <div class="sheet">
-      <div class="sheet-rule"></div>
-      <div class="page-head">
-        <span class="kicker">INDEX / 目录</span>
-        <span class="folio-stamp">P. 01</span>
-      </div>
-      <h2 class="section-title">不按时间，<br>按加注的方式排序。</h2>
-      <p class="section-intro">从一次不追求完整的涂鸦，到以注为主的理论拆解，再到倒查式的卷宗重读，最后收在一份把做法一并交出的版式说明。四份稿子共用一套纸墨，却在页边留下四种不同的笔迹。</p>
-
-      <ol class="toc">
-        <li><a href="#p01">
-          <span class="toc-no">01</span>
-          <span class="toc-main"><b>同人二创产出中心</b><i>HOMAGE AS OUTPUT</i></span>
-          <span class="toc-note">热爱是需要落款的</span>
-          <span class="toc-kind">边角涂鸦</span>
-          <span class="toc-page">P. 02</span>
-        </a></li>
-        <li><a href="#p02">
-          <span class="toc-no">02</span>
-          <span class="toc-main"><b>沉默的螺旋</b><i>SPIRAL OF SILENCE</i></span>
-          <span class="toc-note">可见不等于真实</span>
-          <span class="toc-kind">夹注 · 校勘记</span>
-          <span class="toc-page">P. 03</span>
-        </a></li>
-        <li><a href="#p03">
-          <span class="toc-no">03</span>
-          <span class="toc-main"><b>孔雀东南飞</b><i>THE PEACOCK FLIES SOUTHEAST</i></span>
-          <span class="toc-note">本案无凶手，只有七步</span>
-          <span class="toc-kind">眉批 · 案卷</span>
-          <span class="toc-page">P. 04</span>
-        </a></li>
-        <li><a href="#p04">
-          <span class="toc-no">04</span>
-          <span class="toc-main"><b>百年孤独</b><i>ONE HUNDRED YEARS OF SOLITUDE</i></span>
-          <span class="toc-note">先看片，再深入</span>
-          <span class="toc-kind">题跋 · 版式说明</span>
-          <span class="toc-page">P. 05</span>
-        </a></li>
-      </ol>
-
-      <div class="toc-foot">
-        <span>↤ ↦ 可用方向键翻页</span>
-        <a href="#about">校者 / 校样信息 →</a>
-      </div>
-      <aside class="margin" aria-label="页边批注">
-        <div class="note note-static">
-          <span class="note-no">编次说明</span>
-          <p>四份稿件的完成时间彼此接近，以时间排序无甚可说。故依「批注与正文的关系」编次：由轻到重，由附着到拆解，由拆解到交付做法。</p>
-        </div>
-        <div class="note note-static note-faint">
-          <span class="note-no">读法</span>
-          <p>目录条目可直接进入；带虚线的词，页边有话。</p>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- ============ 清样 01 ============ -->
-  <section class="page" id="p01" data-idx="2" data-name="同人二创产出中心">
-    <div class="sheet">
-      <div class="sheet-rule"></div>
-      <div class="page-head">
-        <span class="kicker">清样 01 / 边角涂鸦</span>
-        <span class="folio-stamp">P. 02</span>
-      </div>
-      <div class="work-head">
-        <span class="work-no">01</span>
-        <h2 class="work-title">同人二创产出中心</h2>
-        <p class="work-en">HOMAGE AS OUTPUT · 三个脑洞基地</p>
-      </div>
-      <p class="epigraph">「热爱是需要落款的」</p>
-
-      <div class="prose">
-        <h3 class="prose-h">校者按</h3>
-        <p>把心动落成可存档的东西，是这一份最早的手稿。三个基地、若干张图、几行没头没尾的说明文字，构成一次不追求完整的练习：<button class="anchor" data-note="n1-1">喜欢一个角色，就替他多留一帧</button>。棋盘的落子、沙漏里的时间公主、镜头前的侧脸，原本都只属于观看的那一刻，被画下来、写上标签、标好日期之后，才有了被再次翻检的可能。</p>
-        <p>此处不作删改。星屑、口语、颜文字与涂鸦式排版一并保留——它们是这份稿件的原始笔迹，抹平了反而失真。<button class="anchor" data-note="n1-2">「约稿」与「自发」分开标记</button>，是全书第一次出现出处意识：哪一笔出于委托，哪一笔出于自己，须可查。</p>
-        <p>把这一份列在卷首，不为它最成熟，而为它最诚实：它说明了后来所有注释的起点，都是「想把喜欢留久一点」。</p>
-      </div>
-
-      <div class="method">
-        <h3 class="prose-h">做法 / 结构</h3>
-        <ol>
-          <li><span>01</span>以「基地」分区，而非以媒介分类：先有对象，才有形式。</li>
-          <li><span>02</span>插画、线稿、Q版并列，标签与日期随件附注，不另写总述。</li>
-          <li><span>03</span>留一处可回写的位置，让观看者的话与作者的话并置。</li>
-        </ol>
-      </div>
-
-      <blockquote class="source">底本：同人二创产出中心首页 · 署名「迟」 · 三处脑洞基地与留言板</blockquote>
-
-      <div class="work-foot">
-        <a class="enter" href="https://yuean-827.github.io" target="_blank" rel="noopener">进入原页 <span>↗</span></a>
-        <div class="pager"><a href="#cover">← 封面</a><a href="#p02">下一份 →</a></div>
-      </div>
-      <aside class="margin" aria-label="页边批注">
-        <div class="note" id="n1-1" data-for="n1-1"><span class="note-no">批 01·1</span><p>此处「帧」字取自影像，用于静态插画并不严谨；但保留它，正可见作者先有「留住一个瞬间」的意图，后有形式之分。</p></div>
-        <div class="note" id="n1-2" data-for="n1-2"><span class="note-no">批 01·2</span><p>后世各份清样里的「引文出自」「教学模拟，不是民调」「本案采用倒叙勘查」，都是这一枚标记的长大版本。</p></div>
-        <div class="note note-static note-faint"><span class="note-no">纸色记</span><p>本页批注用朱色最轻的一档，与稿件的轻相称。</p></div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- ============ 清样 02 ============ -->
-  <section class="page" id="p02" data-idx="3" data-name="沉默的螺旋">
-    <div class="sheet">
-      <div class="sheet-rule"></div>
-      <div class="page-head">
-        <span class="kicker">清样 02 / 夹注 · 校勘记</span>
-        <span class="folio-stamp">P. 03</span>
-      </div>
-      <div class="work-head">
-        <span class="work-no">02</span>
-        <h2 class="work-title">沉默的螺旋</h2>
-        <p class="work-en">SPIRAL OF SILENCE · No. 03 / 1974 · 传播学切片</p>
-      </div>
-      <p class="epigraph">「可见不等于真实」</p>
-
-      <div class="prose">
-        <h3 class="prose-h">校者按</h3>
-        <p>把 1974 年的一篇论文拆成八节，让 220 个点替读者把「谁被听见」演示一遍。全稿以注为主：术语单列，年份单列，效应量与争议边界单列，末附文献。<button class="anchor" data-note="n2-1">想法全程固定，会变的只有被看见的那一部分</button>——这一句既是模型的设定，也是整份稿件的题眼。</p>
-        <p>值得记下的是它的克制。凡是模型之处，均标明「教学模拟，不是民调」；<button class="anchor" data-note="n2-2">r = .10 不能被写成「解释了 10% 的人」</button>；作者战时经历与学界的持续争论另立「必要的注脚」，既不用来否定模型，也不因理论流行而略过。把不成立的条件一并交出，理论才算被讲完。</p>
-        <p>这一份确认了一件事：交互若不能替文本承担责任，就不必加。模拟、翻牌、自测与参数滑杆，各自对应一段用文字说不顺的因果；<button class="anchor" data-note="n2-3">末章「把螺旋松开一点」</button>更是把交互从演示推向处置，没有停在「知道」。</p>
-      </div>
-
-      <div class="method">
-        <h3 class="prose-h">做法 / 结构</h3>
-        <ol>
-          <li><span>01</span>八节递进：理论 → 实验 → 五瞬间 → 机制 → 证据 → 自测 → 松开 → 文献。</li>
-          <li><span>02</span>真实分布与可见分布并列显示，偏差用数字而非形容词给出。</li>
-          <li><span>03</span>术语表、年表、效应量、争议边界、必要注脚，五类注各归其位。</li>
-        </ol>
-      </div>
-
-      <blockquote class="source">底本：Noelle-Neumann, E. (1974). The Spiral of Silence: A Theory of Public Opinion. <i>Journal of Communication</i> 24(2), 43–51；页面交互参数为教学设计</blockquote>
-
-      <div class="work-foot">
-        <a class="enter" href="https://yuean-827.github.io/spiral-of-silence" target="_blank" rel="noopener">进入原页 <span>↗</span></a>
-        <div class="pager"><a href="#p01">← 上一份</a><a href="#p03">下一份 →</a></div>
-      </div>
-      <aside class="margin" aria-label="页边批注">
-        <div class="note" id="n2-1" data-for="n2-1"><span class="note-no">批 02·1</span><p>与清样 03 的「没有人动手，可所有人都推了一把」同构：两份稿件都在处理「什么都没发生，画面却变了」。</p></div>
-        <div class="note" id="n2-2" data-for="n2-2"><span class="note-no">批 02·2</span><p>校者最看重的一处。科普页常见的越界，是在数字与结论之间偷偷换一把尺子；此稿把尺子明写在页面上。</p></div>
-        <div class="note" id="n2-3" data-for="n2-3"><span class="note-no">批 02·3</span><p>四个着力点按「从最便宜的做起」排序，是编辑思路，不是修辞。</p></div>
-        <div class="note note-static note-faint"><span class="note-no">墨色记</span><p>原页用近黑的墨与米白字，朱红仅作一枚句点；本页沿用其比例。</p></div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- ============ 清样 03 ============ -->
-  <section class="page" id="p03" data-idx="4" data-name="孔雀东南飞">
-    <div class="sheet">
-      <div class="sheet-rule"></div>
-      <div class="page-head">
-        <span class="kicker">清样 03 / 眉批 · 案卷</span>
-        <span class="folio-stamp">P. 04</span>
-      </div>
-      <div class="work-head">
-        <span class="work-no">03</span>
-        <h2 class="work-title">孔雀东南飞</h2>
-        <p class="work-en">CASE FILE 05 · 五里一徘徊 · 一桩缓慢发生的悲剧</p>
-      </div>
-      <p class="epigraph">「本案无凶手，只有七步」</p>
-
-      <div class="prose">
-        <h3 class="prose-h">校者按</h3>
-        <p><button class="anchor" data-note="n3-1">结局写在第一页，往后翻是往回走</button>。六份材料、七步时间轴、四张物证卡片，所有引文出自原诗，不作改写。把乐府诗当卷宗重读，是为了让「没有人动手，可所有人都推了一把」这句话有可核查的凭据：倒查不是炫技，是给悲剧补上过程。</p>
-        <p>「殉情」两个字被单独拆开——结案报告上的词，遮住了全部过程。<button class="anchor" data-note="n3-2">七步里没有任何一步需要恶意</button>：婆母只定了一个性，兄长只算了一笔「为你好」的账，最后一次对话只是一句气话被接成誓言。每一步都能找到一句原文，因此读者可以自己复核，不必信赖叙述者的判断。</p>
-        <p><button class="anchor" data-note="n3-3">「不是」在这个家里没有语法</button>——全稿最锋利的一句批语，写在页边而非正文里，正是这套形式的好处：正文负责呈现，页边负责下判断，两不相混。</p>
-      </div>
-
-      <div class="method">
-        <h3 class="prose-h">做法 / 结构</h3>
-        <ol>
-          <li><span>01</span>结局先行 → 七步时间轴 → 三只手 → 物证 → 现场实验 → 复盘结案。</li>
-          <li><span>02</span>页码、案卷号、勘查记录号三级编号，让翻页具备卷宗的秩序。</li>
-          <li><span>03</span>「谁推了那一把」交由读者点选，生成责任分布，不作定论。</li>
-        </ol>
-      </div>
-
-      <blockquote class="source">底本：《古诗为焦仲卿妻作》（《玉台新咏》题）· 引文均出自原诗 · 宗法家庭结构分析为课堂解读</blockquote>
-
-      <div class="work-foot">
-        <a class="enter" href="https://yuean-827.github.io/peacock-southeast" target="_blank" rel="noopener">进入原页 <span>↗</span></a>
-        <div class="pager"><a href="#p02">← 上一份</a><a href="#p04">下一份 →</a></div>
-      </div>
-      <aside class="margin" aria-label="页边批注">
-        <div class="note" id="n3-1" data-for="n3-1"><span class="note-no">批 03·1</span><p>倒叙在此不是叙事趣味，而是方法：已知结果、逐项回溯，与校勘「由异文倒推致误之由」同路。</p></div>
-        <div class="note" id="n3-2" data-for="n3-2"><span class="note-no">批 03·2</span><p>与清样 02 的 220 点模拟互为注脚：改变可见性的从来不必是立场，只是发言的人数。</p></div>
-        <div class="note" id="n3-3" data-for="n3-3"><span class="note-no">批 03·3</span><p>此句宜朱笔圈点。全稿把「结构如何取消一个人的选项」讲得最省力的一处。</p></div>
-        <div class="note note-static note-faint"><span class="note-no">朱色记</span><p>原页以朱红为案件色、孔雀绿为物证色；本页朱色用于圈点与题记。</p></div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- ============ 清样 04 ============ -->
-  <section class="page" id="p04" data-idx="5" data-name="百年孤独">
-    <div class="sheet">
-      <div class="sheet-rule"></div>
-      <div class="page-head">
-        <span class="kicker">清样 04 / 题跋 · 版式说明</span>
-        <span class="folio-stamp">P. 05</span>
-      </div>
-      <div class="work-head">
-        <span class="work-no">04</span>
-        <h2 class="work-title">百年孤独</h2>
-        <p class="work-en">ONE HUNDRED YEARS OF SOLITUDE · 魔幻现实主义 · 名著介绍</p>
-      </div>
-      <p class="epigraph">「先看片，再深入」</p>
-
-      <div class="prose">
-        <h3 class="prose-h">校者按</h3>
-        <p>一条两分半的成片置于首位，下方以八段式概述与幕后手记逐层展开。<button class="anchor" data-note="n4-1">暖黄、胶片颗粒、黄蝴蝶与泛黄书页共用一套视觉语言</button>，连「看」这个动作也被调成马孔多的色温；先满足看的需求，再补可回查的脉络，未读过原著者也能在这一页里读懂它讲了什么、为什么值得读。</p>
-        <p>与前几份最不同的，是它把做法一并交出。<button class="anchor" data-note="n4-2">「为什么选它」「结构安排」「视觉风格」「排版逻辑」四节</button>写的是编排理由，不是作品内容：选题条件被归纳为视觉意象、金句密度与认知度，叙事被拆成钩子到升华的八段，排版被解释成降低阅读门槛。稿子交到读者手上，连编辑痕迹也一并交付。</p>
-        <p>因此收在卷末。前三份在页边加注，这一份把页边本身翻开给人看——<button class="anchor" data-note="n4-3">注完之后，说明注法</button>，这套清样才算合拢。</p>
-      </div>
-
-      <div class="method">
-        <h3 class="prose-h">做法 / 结构</h3>
-        <ol>
-          <li><span>01</span>成片居首，概述与手记居后；文字板块为主、视频为纲。</li>
-          <li><span>02</span>八段式：钩子 → 背景 → 故事 → 人物 → 主题 → 风格 → 金句 → 升华。</li>
-          <li><span>03</span>幕后手记四节，把选题、结构、风格、排版逐一交代。</li>
-        </ol>
-      </div>
-
-      <blockquote class="source">底本：《百年孤独》名著介绍页与完整版介绍视频 · 壹「深入了解」／贰「幕后手记」</blockquote>
-
-      <div class="work-foot">
-        <a class="enter" href="https://yuean-827.github.io/hundred-years-of-solitude/" target="_blank" rel="noopener">进入原页 <span>↗</span></a>
-        <div class="pager"><a href="#p03">← 上一份</a><a href="#about">校者 →</a></div>
-      </div>
-      <aside class="margin" aria-label="页边批注">
-        <div class="note" id="n4-1" data-for="n4-1"><span class="note-no">批 04·1</span><p>四份清样里唯此一份以暖色为底。校样统一纸墨，但各页可留原稿色温，正如批本不覆写底本。</p></div>
-        <div class="note" id="n4-2" data-for="n4-2"><span class="note-no">批 04·2</span><p>题跋之体：书成之后记其缘起、次第与体例。此处移用于网页，恰合「把设计逻辑讲给你听」。</p></div>
-        <div class="note" id="n4-3" data-for="n4-3"><span class="note-no">批 04·3</span><p>本作品集亦循此例：卷首语交代主张，目录交代编次，校样信息交代纸墨与字体。</p></div>
-        <div class="note note-static note-faint"><span class="note-no">蝴蝶记 🦋</span><p>原件页脚有一枚黄蝴蝶。校样不予删去，仅缩小一号。</p></div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- ============ 关于校者 ============ -->
-  <section class="page" id="about" data-idx="6" data-name="校者">
-    <div class="sheet">
-      <div class="sheet-rule"></div>
-      <div class="page-head">
-        <span class="kicker">THE ANNOTATOR / 关于校者</span>
-        <span class="folio-stamp">P. 06</span>
-      </div>
-      <h2 class="section-title">四份清样，<br>出自同一双手。</h2>
-      <div class="prose about-prose">
-        <p>署名人：迟。</p>
-        <p>从把心动画成图，到把理论拆成模拟、把古诗改成卷宗、把名著剪成短片，媒介换过几轮，关心的是同一件事——<button class="anchor" data-note="na-1">一段文字要经过怎样的编排，才会被人真正读懂</button>。</p>
-        <p>于是编号、术语、年表、页码、出处、必要的注脚，这些看似编辑末节的东西反复出现在四份稿子里。它们不是风格，是态度：把判断的依据摆在读者够得着的地方，让「我觉得」有地方换成「原文如此」。</p>
-        <p>四份稿子的共同点，是都不生产新故事。已有的文本被摊开、被重新分节、被补上说明，页边多出一行更小的字。作品集沿用了这套办法：<button class="anchor" data-note="na-2">作品是正文，这一本只是页边</button>。</p>
-      </div>
-
-      <div class="about-grid">
-        <div><span class="ag-k">关心的</span><p>内容如何被理解<br>交互如何被信任</p></div>
-        <div><span class="ag-k">惯用的</span><p>衬线正文 · 等宽编号<br>朱色批点 · 分项注脚</p></div>
-        <div><span class="ag-k">不做的</span><p>把判断藏在形容词里<br>让交互替文本说谎</p></div>
-      </div>
-
-      <div class="work-foot">
-        <a class="enter" href="#colophon">校样信息 <span>↗</span></a>
-        <div class="pager"><a href="#p04">← 上一份</a><a href="#index">回目录</a></div>
-      </div>
-      <aside class="margin" aria-label="页边批注">
-        <div class="note" id="na-1" data-for="na-1"><span class="note-no">批 A·1</span><p>此句可作四份清样的共同题记。清样 02 拆因果、03 补过程、04 降门槛、01 留瞬间，都是「编排」的不同切面。</p></div>
-        <div class="note" id="na-2" data-for="na-2"><span class="note-no">批 A·2</span><p>故本册不设展厅、不设房间、不设引导物：页边不需要被逛，只需要被读到。</p></div>
-        <div class="note note-static note-faint"><span class="note-no">署名记</span><p>仅取原件上的署名，不增附简历、联络与统计数字。</p></div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- ============ 校样信息 ============ -->
-  <section class="page" id="colophon" data-idx="7" data-name="校样信息">
-    <div class="sheet">
-      <div class="sheet-rule"></div>
-      <div class="page-head">
-        <span class="kicker">COLOPHON / 校样信息</span>
-        <span class="folio-stamp">P. 07</span>
-      </div>
-      <h2 class="section-title colophon-title">纸 · 墨 · 朱</h2>
-      <div class="colophon-grid">
-        <div class="cp-row"><span>书名</span><b>页边 · MARGINALIA</b></div>
-        <div class="cp-row"><span>副题</span><b>一份仍在加注的清样</b></div>
-        <div class="cp-row"><span>版本</span><b>P.00 / 未定稿</b></div>
-        <div class="cp-row"><span>清样</span><b>04 份 · 04 种批注体</b></div>
-        <div class="cp-row"><span>纸</span><b>#F3EFE5</b><i class="sw" style="background:#F3EFE5"></i></div>
-        <div class="cp-row"><span>墨</span><b>#1C1B18</b><i class="sw" style="background:#1C1B18"></i></div>
-        <div class="cp-row"><span>朱</span><b>#B02A20</b><i class="sw" style="background:#B02A20"></i></div>
-        <div class="cp-row"><span>正文</span><b>思源宋体 / 思源黑体兜底</b></div>
-        <div class="cp-row"><span>编号</span><b>等宽字 · 双位补零</b></div>
-        <div class="cp-row"><span>读法</span><b>← → 翻页 · Esc 回目录</b></div>
-      </div>
-      <div class="colophon-note">
-        <p>四份清样各有原页，此处只录题记、按语、做法与出处，不复制正文。若需核对，请循各页「进入原页」。</p>
-        <p>校样随正文更新，不作另行通知。</p>
-      </div>
-      <div class="work-foot">
-        <a class="enter" href="#cover">回到封面 <span>↗</span></a>
-        <div class="pager"><a href="#about">← 校者</a><a href="#index">回目录</a></div>
-      </div>
-      <aside class="margin" aria-label="页边批注">
-        <div class="note note-static"><span class="note-no">末页记</span><p>版权页古称「牌记」，记刊刻之时地与人。此处改记纸墨与体例——对一本关于批注的册子，这些才是版本信息。</p></div>
-        <div class="note note-static note-faint"><span class="note-no">🦋</span><p>页边到这里结束，正文还在别处继续。</p></div>
-      </aside>
-    </div>
-  </section>
-
-</main>
-
-<footer class="footbar">
-  <span>页边 · MARGINALIA</span>
-  <span class="footbar-mid">正文写在中间，我的话写在边上</span>
-  <span id="foot-folio">P. 00 / 07</span>
-</footer>
+</div>
 
 <script src="assets/main.js"></script>
 </body>
